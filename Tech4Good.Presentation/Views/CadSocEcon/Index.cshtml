@@ -1,0 +1,29 @@
+@using Tech4Good.Domain.Entities
+@model SocioEconomico
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Id</th>
+            <th>Renda</th>
+            <th>Fonte de Renda</th>
+            <th>Moradia</th>
+            <th>Termo Veracidade</th>
+            <th>Termo Dados</th>
+            <th>Vulnerabilidade</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>@Model.Id</td>
+            <td>@Model.Renda?.Descricao</td>
+            <td>@Model.FonteRenda?.Descricao</td>
+            <td>@Model.Moradia?.Descricao</td>
+            <td>@(Model.TermoVeracidadeAceito ? "Sim" : "Não")</td>
+            <td>@(Model.TermoDadosAceito ? "Sim" : "Não")</td>
+            <td>@(Model.CriancaUmaRefeicaoOuSemComer ? "Insegurança Grave" : "Insegurança Moderada")</td>
+        </tr>
+    </tbody>
+</table>
+
+<a asp-controller="Beneficiario" asp-action="Index" class="btn btn-primary">Voltar</a>

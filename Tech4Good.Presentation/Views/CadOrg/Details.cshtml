@@ -1,0 +1,11 @@
+@using Tech4Good.Domain.Entities
+@model Organizacao
+
+<h2>Detalhes da Organização</h2>
+
+<div>
+    <p><strong>Nome:</strong> @Model.Nome</p>
+    <p><strong>Tipo:</strong> @Model.OrganizacaoTipo?.Descricao</p>
+</div>
+
+<a asp-action="Index" class="btn btn-secondary">Voltar</a>

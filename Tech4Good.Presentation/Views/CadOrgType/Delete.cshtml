@@ -1,0 +1,12 @@
+@using Tech4Good.Domain.Entities
+@model OrganizacaoTipo
+
+<h2>Excluir Tipo de Organização</h2>
+
+<p>Tem certeza que deseja excluir <strong>@Model.Descricao</strong>?</p>
+
+<form asp-action="DeleteConfirmed">
+    <input type="hidden" asp-for="Id" />
+    <button type="submit" class="btn btn-danger">Excluir</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+</form>

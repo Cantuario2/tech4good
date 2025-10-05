@@ -1,0 +1,72 @@
+@model SocioEconomicoViewModel
+@using Microsoft.AspNetCore.Mvc.Rendering
+@using Tech4Good.Application.ViewModels
+
+<h3>Situação Socioeconômica</h3>
+
+<form asp-action="@ViewContext.RouteData.Values["action"]" method="post">
+    <div class="form-group">
+        <label for="RendaId">Renda Familiar Mensal Total</label>
+        <select asp-for="SocioEconomico.RendaId" asp-items="Model.RendaOptions" class="form-control"></select>
+    </div>
+
+    <div class="form-group">
+        <label for="FonteRendaId">Fonte Principal de Renda</label>
+        <select asp-for="SocioEconomico.FonteRendaId" asp-items="Model.FonteRendaOptions" class="form-control"></select>
+    </div>
+
+    <div class="form-group">
+        <label for="MoradiaId">Situação de Moradia</label>
+        <select asp-for="SocioEconomico.MoradiaId" asp-items="Model.MoradiaOptions" class="form-control"></select>
+    </div>
+
+    <h3>Critérios de Vulnerabilidade e Segurança Alimentar</h3>
+
+    <div class="form-check">
+        <input class="form-check-input" asp-for="SocioEconomico.PreocupacaoAcabarComida" />
+        <label class="form-check-label">Nos últimos 3 meses, por falta de dinheiro para comprar comida... houve
+            preocupação de que a comida acabasse antes de poder comprar mais?</label>
+    </div>
+
+    <div class="form-check">
+        <input class="form-check-input" asp-for="SocioEconomico.AcabouComida" />
+        <label class="form-check-label">...a comida acabou antes que houvesse dinheiro para comprar mais?</label>
+    </div>
+
+    <div class="form-check">
+        <input class="form-check-input" asp-for="SocioEconomico.AdultoUmaRefeicaoOuSemComer" />
+        <label class="form-check-label">...algum morador adulto fez apenas uma refeição ou ficou sem comer o dia
+            todo?</label>
+    </div>
+
+    <div class="form-check">
+        <input class="form-check-input" asp-for="SocioEconomico.CriancaUmaRefeicaoOuSemComer" />
+        <label class="form-check-label">...alguma criança menor de 18 anos fez apenas uma refeição ou ficou sem comer o
+            dia todo?</label>
+    </div>
+
+    <h3>Termos e Consentimento</h3>
+
+    <div class="form-check">
+        <input class="form-check-input" asp-for="SocioEconomico.TermoVeracidadeAceito" />
+        <label class="form-check-label">
+            Declaração de veracidade das informações: Declaro que as informações prestadas são verdadeiras e que
+            informarei alterações relevantes.
+        </label>
+    </div>
+
+    <div class="form-check">
+        <input class="form-check-input" asp-for="SocioEconomico.TermoDadosAceito" />
+        <label class="form-check-label">
+            Autorização para uso dos dados: Autorizo o uso anônimo e agregado para fins de pesquisa e relatório de
+            impacto do projeto Tech For Good.
+        </label>
+    </div>
+
+    <input type="hidden" asp-for="SocioEconomico.Id" />
+
+    <div class="mt-3">
+        <button type="submit" class="btn btn-primary">Salvar</button>
+        <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+    </div>
+</form>

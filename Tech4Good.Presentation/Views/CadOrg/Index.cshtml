@@ -1,0 +1,35 @@
+@using Tech4Good.Domain.Entities
+@model IEnumerable<Organizacao>
+
+@{
+    ViewData["Title"] = "Tech4Good";
+}
+
+<h2>Organizações</h2>
+<a asp-action="Create" class="btn btn-primary">Nova Organização</a>
+
+<table class="table mt-3">
+    <thead>
+        <tr>
+            <th>Nome</th>
+            <th>Tipo</th>
+            <th>Ação</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Nome</td>
+                <td>@item.OrganizacaoTipo?.Descricao</td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@item.Id"><i class="bi bi-pencil-fill" aria-placeholder="Editar"></i></a> |
+                    <a asp-action="Details" asp-route-id="@item.Id"><i class="bi bi-card-text" aria-placeholder="Detalhes"></i></a> |
+                    <a asp-action="Delete" asp-route-id="@item.Id"><i class="bi bi-x-square-fill btn-danger" aria-placeholder="Excluir"></i></a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<a asp-controller="Home" asp-action="Index" class="btn btn-secondary">Voltar</a>

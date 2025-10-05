@@ -1,0 +1,73 @@
+@using Tech4Good.Domain.Entities
+@model Beneficiario
+
+<h2>Editar Beneficiário</h2>
+
+<form asp-action="Edit" method="post">
+    <input type="hidden" asp-for="Id" />
+
+    <div class="form-group">
+        <label asp-for="Nome"></label>
+        <input asp-for="Nome" class="form-control" />
+        <span asp-validation-for="Nome" class="text-danger"></span>
+    </div>
+
+    <div class="form-row">
+        <div class="form-group col-md-4">
+            <label asp-for="CPF"></label>
+            <input asp-for="CPF" class="form-control" />
+        </div>
+        <div class="form-group col-md-4">
+            <label asp-for="Nascimento"></label>
+            <input asp-for="Nascimento" type="date" class="form-control" />
+        </div>
+        <div class="form-group col-md-4">
+            <label asp-for="Genero"></label>
+            <select asp-for="Genero" class="form-control">
+                <option value="M">Masculino</option>
+                <option value="F">Feminino</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="form-row">
+        <div class="form-group col-md-4">
+            <label asp-for="Telefone"></label>
+            <input asp-for="Telefone" class="form-control" />
+        </div>
+        <div class="form-group col-md-4">
+            <label asp-for="Email"></label>
+            <input asp-for="Email" class="form-control" />
+        </div>
+        <div class="form-group col-md-4">
+            <label asp-for="OrgId">Organização</label>
+            <select asp-for="OrgId" class="form-control" asp-items="ViewBag.OrgId">
+                <option value="">Selecione...</option>
+            </select>
+        </div>
+    </div>
+
+    <div class="form-row">
+        <div class="form-group col-md-4">
+            <label asp-for="PessoasNaCasa">Pessoas Na Casa</label>
+            <input asp-for="PessoasNaCasa" class="form-control" />
+        </div>
+        <div class="form-group col-md-4">
+            <label asp-for="CriancasNaCasa">Crianças Na Casa</label>
+            <input asp-for="CriancasNaCasa" class="form-control" />
+        </div>
+        <div class="form-group col-md-4">
+            <label asp-for="AdolescentesNaCasa">Adolescentes Na Casa</label>
+            <input asp-for="AdolescentesNaCasa" class="form-control" />
+        </div>
+        <div class="form-group col-md-4">
+            <label asp-for="IdososNaCasa">Idosos Na Casa</label>
+            <input asp-for="IdososNaCasa" class="form-control" />
+        </div>
+        <div class="form-group col-md-4">
+            <label asp-for="DeficientesNaCasa">Deficientes Na Casa</label>
+            <input asp-for="DeficientesNaCasa" class="form-control" />
+        </div>
+    </div>
+    <button type="submit" class="btn btn-primary">Salvar Alterações</button>
+</form>

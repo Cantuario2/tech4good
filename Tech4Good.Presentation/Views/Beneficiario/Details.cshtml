@@ -1,0 +1,20 @@
+@using Tech4Good.Domain.Entities
+@model Beneficiario
+
+<h2>Detalhes do Beneficiário</h2>
+
+<div>
+    <p><strong>Nome:</strong> @Model.Nome</p>
+    <p><strong>CPF:</strong> @Model.CPF</p>
+    <p><strong>Data de Nascimento:</strong> @Model.Nascimento</p>
+    <p><strong>Genero:</strong> @Model.Genero</p>
+    <p><strong>Telefone:</strong> @Model.Telefone</p>
+    <p><strong>Email:</strong> @Model.Email</p>
+    <p><strong>Pessoas Na Casa:</strong> @Model.PessoasNaCasa</p>
+    <p><strong>Criancas Na Casa:</strong> @Model.CriancasNaCasa</p>
+    <p><strong>Adolescentes Na Casa:</strong> @Model.AdolescentesNaCasa</p>
+    <p><strong>Idosos Na Casa:</strong> @Model.IdososNaCasa</p>
+    <p><strong>Deficientes Na Casa:</strong> @Model.DeficientesNaCasa</p>
+</div>
+
+<a asp-action="Index" class="btn btn-secondary">Voltar</a>

@@ -1,0 +1,112 @@
+@model SocioEconomicoViewModel
+@using Microsoft.AspNetCore.Mvc.Rendering
+@using Tech4Good.Application.ViewModels
+
+@{
+    var action = ViewContext.RouteData.Values["action"]?.ToString() ?? "Create";
+    var returnAction = ViewData["ReturnAction"] as string ?? "Index";
+    var returnController = ViewData["ReturnController"] as string ?? "Beneficiario";
+    var beneficiaryId = ViewData["BeneficiaryId"] as int?;
+}
+
+<h3>Situação Socioeconômica</h3>
+
+<form asp-action="@action" method="post">
+    @Html.AntiForgeryToken()
+
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+    <input type="hidden" asp-for="SocioEconomico.Id" />
+    @if (beneficiaryId.HasValue)
+    {
+        <input type="hidden" name="beneficiaryId" value="@beneficiaryId.Value" />
+    }
+
+    <div class="form-group">
+        <label asp-for="SocioEconomico.RendaId" class="control-label">Renda Familiar Mensal Total</label>
+        <select asp-for="SocioEconomico.RendaId" asp-items="Model.RendaOptions" class="form-control">
+            <option value="">-- selecione --</option>
+        </select>
+        <span asp-validation-for="SocioEconomico.RendaId" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="SocioEconomico.FonteRendaId" class="control-label">Fonte Principal de Renda</label>
+        <select asp-for="SocioEconomico.FonteRendaId" asp-items="Model.FonteRendaOptions" class="form-control">
+            <option value="">-- selecione --</option>
+        </select>
+        <span asp-validation-for="SocioEconomico.FonteRendaId" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="SocioEconomico.MoradiaId" class="control-label">Situação de Moradia</label>
+        <select asp-for="SocioEconomico.MoradiaId" asp-items="Model.MoradiaOptions" class="form-control">
+            <option value="">-- selecione --</option>
+        </select>
+        <span asp-validation-for="SocioEconomico.MoradiaId" class="text-danger"></span>
+    </div>
+
+    <h4>Critérios de Vulnerabilidade e Segurança Alimentar</h4>
+
+    <div class="form-check">
+        <input class="form-check-input" asp-for="SocioEconomico.PreocupacaoAcabarComida" />
+        <label class="form-check-label" for="SocioEconomico_PreocupacaoAcabarComida">
+            Nos últimos 3 meses, por falta de dinheiro para comprar comida, houve preocupação de que a comida acabasse
+            antes de poder comprar mais?
+        </label>
+        <span asp-validation-for="SocioEconomico.PreocupacaoAcabarComida" class="text-danger"></span>
+    </div>
+
+    <div class="form-check">
+        <input class="form-check-input" asp-for="SocioEconomico.AcabouComida" />
+        <label class="form-check-label" for="SocioEconomico_AcabouComida">
+            ...a comida acabou antes que houvesse dinheiro para comprar mais?
+        </label>
+        <span asp-validation-for="SocioEconomico.AcabouComida" class="text-danger"></span>
+    </div>
+
+    <div class="form-check">
+        <input class="form-check-input" asp-for="SocioEconomico.AdultoUmaRefeicaoOuSemComer" />
+        <label class="form-check-label" for="SocioEconomico_AdultoUmaRefeicaoOuSemComer">
+            ...algum morador adulto fez apenas uma refeição ou ficou sem comer o dia todo?
+        </label>
+        <span asp-validation-for="SocioEconomico.AdultoUmaRefeicaoOuSemComer" class="text-danger"></span>
+    </div>
+
+    <div class="form-check">
+        <input class="form-check-input" asp-for="SocioEconomico.CriancaUmaRefeicaoOuSemComer" />
+        <label class="form-check-label" for="SocioEconomico_CriancaUmaRefeicaoOuSemComer">
+            ...alguma criança menor de 18 anos fez apenas uma refeição ou ficou sem comer o dia todo?
+        </label>
+        <span asp-validation-for="SocioEconomico.CriancaUmaRefeicaoOuSemComer" class="text-danger"></span>
+    </div>
+
+    <h4>Termos e Consentimento</h4>
+
+    <div class="form-check mt-2">
+        <input class="form-check-input" asp-for="SocioEconomico.TermoVeracidadeAceito" />
+        <label class="form-check-label" for="SocioEconomico_TermoVeracidadeAceito">
+            Declaração de veracidade das informações: Declaro que as informações prestadas são verdadeiras e que
+            informarei alterações relevantes.
+        </label>
+        <span asp-validation-for="SocioEconomico.TermoVeracidadeAceito" class="text-danger"></span>
+    </div>
+
+    <div class="form-check mt-2">
+        <input class="form-check-input" asp-for="SocioEconomico.TermoDadosAceito" />
+        <label class="form-check-label" for="SocioEconomico_TermoDadosAceito">
+            Autorizo o uso anônimo e agregado dos dados para fins de pesquisa e relatório de impacto do projeto Tech For
+            Good.
+        </label>
+        <span asp-validation-for="SocioEconomico.TermoDadosAceito" class="text-danger"></span>
+    </div>
+
+    <div class="mt-3">
+        <button type="submit" class="btn btn-primary">Salvar</button>
+        <a asp-action="@returnAction" asp-controller="@returnController" class="btn btn-secondary">Cancelar</a>
+    </div>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
